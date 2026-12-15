@@ -1,0 +1,250 @@
+@import '../../../styles/global/mixins';
+
+
+.cases {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(48px, 6vw, 88px);
+  padding: 0 24px 0;
+  background: var(--maincolor);
+}
+
+// ---------------- case card ----------------
+.card {
+  width: 100%;
+  background: #f7f7f5;
+  border: 1px solid var(--dark);
+  box-shadow: 12px 12px 0 #3a3a3a;
+  overflow: hidden;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  background: #cfe6bd;
+  border-bottom: 1px solid var(--dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+.dot {
+  position: absolute;
+  left: 20px;
+  width: 12px;
+  height: 12px;
+  background: var(--orange);
+}
+
+.expand {
+  position: absolute;
+  right: 14px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--dark);
+  background: #fff;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: clamp(320px, 36vw, 530px);
+
+  @include tab {
+    grid-template-columns: 1fr;
+  }
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 3vw, 40px);
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 3.1vw, 44px);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--dark);
+  }
+}
+
+.meta {
+  margin-top: clamp(16px, 2vw, 28px);
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 1.2vw, 16px);
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+.read {
+  margin-top: auto;
+
+  @include tab {
+    margin-top: 32px;
+  }
+}
+
+.visual {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+  background: #98e3e6;
+}
+
+// 8 frames side by side; steps() jumps frame to frame, alternate plays them back and forth
+.frames {
+  position: absolute;
+  inset: 0;
+  background: url('/images/homepage_imgs/case-frames.webp') 0 0 / 800% 100% no-repeat;
+  animation: play 1.5s steps(7) infinite alternate;
+}
+
+@keyframes play {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+.mark {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: clamp(28px, 3vw, 44px);
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+// ---------------- stat tickets ----------------
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+
+  @include tab {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(360px, 100%);
+  }
+}
+
+.ticket {
+  // the shadow lives outside the notched (masked) body so it follows the cut-outs
+  display: flex;
+  container-type: inline-size; // lets the text scale with the ticket width (cqw)
+  filter: drop-shadow(4px 4px 0 var(--dark));
+  transition: transform 0.25s var(--ease), filter 0.25s var(--ease);
+
+  // same press-in hover as the buttons
+  &:hover {
+    transform: translate(2px, 2px);
+    filter: drop-shadow(2px 2px 0 var(--dark));
+  }
+}
+
+.ticketBody {
+  --notch: 9px;
+
+  position: relative;
+  flex: 1;
+  min-width: 0; // lets the ticket shrink to its grid cell instead of overflowing it
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 285 / 166;
+  padding: 7% 6% 8% 30%;
+  border: 1px solid var(--dark);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+
+  // dashed tear line
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 20%;
+    border-left: 1px dashed currentColor;
+    opacity: 0.55;
+  }
+}
+
+.ticketLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 4.2cqw, 16px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.ticketValue {
+  margin: auto 0;
+  font-family: var(--font-heading);
+  font-size: 31cqw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+
+  sup {
+    margin-left: 2px;
+    font-size: 0.3em;
+    letter-spacing: 0;
+    vertical-align: top;
+    position: relative;
+    top: 0.1em;
+  }
+
+  small {
+    margin-left: 4px;
+    font-size: 0.45em;
+    letter-spacing: 0;
+  }
+}
+
+.ticketNote {
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 5.4cqw, 20px);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  opacity: 0.9;
+}
+
+.orange .ticketBody {
+  background: #ff9a7a;
+  color: var(--dark);
+}
+
+.blue .ticketBody {
+  background: #6f87ff;
+  color: #fff;
+}
+
+.dark .ticketBody {
+  background: var(--dark);
+  color: #fff;
+}
+
+.green .ticketBody {
+  background: #7ed957;
+  color: var(--dark);
+}

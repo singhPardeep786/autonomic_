@@ -1,0 +1,171 @@
+@import '../../../styles/global/mixins';
+
+.commission {
+  padding: 0 24px clamp(56px, 7vw, 100px);
+  background: var(--maincolor);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+
+  @include tab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  --bar: #cfe6bd;
+  --bg: #ecf4e3;
+  // picture placement, in card-width units
+  --art-w: 35cqw;
+  --art-r: 0.2cqw;
+  --art-b: -1cqw;
+  --art-flip: 1;
+
+  position: relative;
+  container-type: inline-size; // everything inside scales with the card
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 633 / 323;
+  align-self: stretch; // all cards in a row take the tallest one's height
+  justify-self: stretch; // without this the aspect-ratio would widen the card past its column
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--dark);
+  overflow: clip; // clips the picture but still lets the card grow with its text
+
+  @include tab {
+    aspect-ratio: auto;
+    min-height: 300px;
+  }
+}
+
+.green {
+  --bar: #cfe6bd;
+  --bg: #ecf4e3;
+  --art-w: 26cqw;
+  --art-r: 4cqw;
+  --art-b: -6cqw;
+  --art-flip: -1; // mirrored suitcase, sinking into the bottom of the card
+}
+
+.blue {
+  --bar: #c9daf2;
+  --bg: #eaf1fa;
+  --art-w: 32cqw;
+  --art-r: -0.3cqw;
+  --art-b: -5cqw; // handle runs into the bottom edge
+}
+
+.purple {
+  --bar: #dcd3f3;
+  --bg: #f0ecfa;
+  --art-w: 23cqw;
+  --art-r: 5cqw;
+  --art-b: 3cqw;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none; // never stretches with the card
+  box-sizing: border-box;
+  height: 28px; // same strip on every card
+  background: var(--bar);
+  border-bottom: 1px solid var(--dark);
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 2cqw, 12px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+.dot {
+  position: absolute;
+  left: 3.2cqw;
+  width: clamp(10px, 2.4cqw, 15px);
+  height: clamp(10px, 2.4cqw, 15px);
+  background: var(--orange);
+}
+
+.expand {
+  position: absolute;
+  top: 50%;
+  right: 3cqw;
+  width: clamp(11px, 2.2cqw, 14px);
+  height: clamp(11px, 2.2cqw, 14px);
+  transform: translateY(-50%);
+  filter: drop-shadow(0.9px 0.9px 0 #111);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 5.2cqw 4.2cqw 5.2cqw 7cqw;
+}
+
+.title {
+  max-width: 62%;
+  font-family: var(--font-mono);
+  font-size: clamp(18px, 5.4cqw, 34px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+.text {
+  max-width: 62%;
+  margin-top: 3.2cqw;
+  margin-bottom: 4cqw; // keeps the button away from the text when the card is short
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 2.8cqw, 18px);
+  line-height: 1.6;
+  color: var(--dark);
+}
+
+// the card is a container, so the button sizes itself to the card as well
+.card .btn {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  min-width: 28cqw;
+  padding: 0 3cqw;
+  height: 9.4cqw;
+  min-height: 38px;
+  font-size: clamp(11px, 2.5cqw, 16px);
+  letter-spacing: 0.08em;
+}
+
+// bottom-right, on top of the title bar if it is tall enough
+.art {
+  position: absolute;
+  z-index: 1;
+  right: var(--art-r);
+  bottom: var(--art-b);
+  width: var(--art-w);
+  height: auto;
+  transform: scaleX(var(--art-flip)); // scaleX(-1) = rotateY(180deg)
+  pointer-events: none;
+}
+
+.note {
+  margin-top: clamp(24px, 3vw, 40px);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-align: center;
+  color: var(--dark);
+
+  a {
+    color: var(--orange);
+  }
+}

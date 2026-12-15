@@ -1,0 +1,112 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  // cream while the first squares appear (same as the page), blue once the screen is covered
+  background: var(--maincolor);
+  cursor: progress;
+}
+
+// ---------------- squares ----------------
+.grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-rows: 56px; // columns are set from the screen width in the component
+}
+
+.cell {
+  --c: #253dff;
+
+  background: var(--c);
+  box-shadow: 0 0 0 0.6px var(--c); // closes the hairline seams between squares
+  opacity: 0;
+  // every square switches on at its own moment, with a hard step like a pixel
+  animation: pop 0.01s steps(1) forwards;
+  animation-delay: var(--in);
+}
+
+.cellHi {
+  --c: #3a50ff;
+}
+
+@keyframes pop {
+  to {
+    opacity: 1;
+  }
+}
+
+// ---------------- logo ----------------
+.logo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+
+  img {
+    width: min(70vw, 460px);
+    height: auto;
+  }
+}
+
+// ---------------- phases ----------------
+.isBuild {
+  background: var(--maincolor);
+}
+
+.isLogo {
+  background: #253dff;
+
+  .logo {
+    visibility: visible;
+
+    img {
+      // revealed in steps, left to right, like pixels loading
+      animation: reveal 0.7s steps(10) forwards;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.isOut {
+  background: transparent;
+  pointer-events: none;
+
+  .logo {
+    visibility: visible;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+}
+
+// once the screen is full every square just sits there ...
+.isLogo .cell,
+.isOut .cell {
+  animation: none;
+  opacity: 1;
+}
+
+// ... and on the way out each one fades off at its own moment, starting from the centre
+// (the last ones to fill) and running back to the four sides
+.isOut .cell {
+  opacity: 0;
+  transition: opacity 0.12s linear var(--out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+}

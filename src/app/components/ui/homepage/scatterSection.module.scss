@@ -1,0 +1,110 @@
+@import '../../../styles/global/mixins';
+
+.scatter {
+  --p: 0; // scroll progress 0 -> 1, written by the component
+
+  position: relative;
+  container-type: inline-size; // lets the pictures move in cqw
+  aspect-ratio: 1760 / 856;
+  min-height: 520px;
+  overflow: hidden;
+  background: url('/images/homepage_imgs/banner-bg.webp') center / cover no-repeat var(--maincolor);
+
+  @include lessTab {
+    aspect-ratio: 3 / 4;
+    min-height: 0;
+  }
+}
+
+// ---------------- scattering pictures ----------------
+.pics {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.pic {
+  position: absolute;
+  height: auto;
+  // starts bunched up around the headline, grows and flies out to its spot as --p goes to 1
+  transform: translate(calc((1 - var(--p)) * var(--dx)), calc((1 - var(--p)) * var(--dy)))
+    scale(calc(0.65 + 0.35 * var(--p)));
+  will-change: transform;
+}
+
+// ---------------- content ----------------
+.content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  text-align: center;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.title {
+  max-width: 14em;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.4cqw, 64px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+
+  em {
+    display: block;
+    color: var(--orange);
+  }
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(39cqw, 100%);
+  min-width: min(340px, 100%);
+  margin-top: 4.6cqw;
+  padding: 0.4cqw 0.5cqw 0.4cqw 1.4cqw;
+  background: #fff;
+  border: 1px solid var(--dark);
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: clamp(13px, 1.1cqw, 18px);
+    color: var(--dark);
+  }
+}
+
+.make {
+  flex: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--orange);
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 0.62cqw, 11px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 3.4cqw;
+}

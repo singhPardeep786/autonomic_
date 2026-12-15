@@ -1,0 +1,313 @@
+@import '../../styles/global/mixins';
+
+$line: rgba(255, 255, 255, 0.9);
+
+.footer {
+  padding: clamp(100px, 16vw, 250px) 24px 0;
+  // same blue as the process section, then darker towards the bottom
+  background: linear-gradient(180deg, #f2ebdd 0%, #253dff 12%, #253dff 78%, #1e2a94 100%);
+  font-family: var(--font-mono);
+  color: #fff;
+}
+
+// ---------------- link table ----------------
+.table {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid $line;
+  background: linear-gradient(180deg, rgba(20, 30, 150, 0) 0%, rgba(20, 30, 150, 0.35) 100%);
+
+  @include tab {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.col {
+  min-height: clamp(180px, 18vw, 272px);
+  padding: clamp(18px, 1.8vw, 26px);
+  border-left: 1px solid $line;
+
+  &:first-child {
+    border-left: 0;
+  }
+
+  @include tab {
+    &:nth-child(odd) {
+      border-left: 0;
+    }
+    &:nth-child(n + 3) {
+      border-top: 1px solid $line;
+    }
+  }
+
+  @include mobile {
+    border-left: 0;
+    &:nth-child(n + 2) {
+      border-top: 1px solid $line;
+    }
+  }
+}
+
+.head {
+  padding-bottom: 16px;
+  margin-bottom: clamp(18px, 2vw, 28px);
+  border-bottom: 1px solid $line;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.col ul {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+// link with a line that draws in under it on hover
+.link {
+  display: inline-block;
+  padding-bottom: 3px;
+  font-size: clamp(13px, 1.1vw, 16px);
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.88);
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.35s var(--ease), color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    background-size: 100% 1px;
+  }
+}
+
+// ---------------- logo + pixels ----------------
+.brand {
+  position: relative;
+  container-type: inline-size;
+  height: clamp(220px, 21.5vw, 380px);
+  border: 1px solid $line;
+  border-top: 0;
+  overflow: hidden;
+}
+
+.pixels {
+  position: absolute;
+  inset: 0;
+}
+
+.px {
+  position: absolute;
+  width: 1.9cqw;
+  aspect-ratio: 1;
+  background: rgba(255, 255, 255, 0.14);
+  animation: twinkle 4.5s ease-in-out infinite;
+}
+
+.pxHi {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.pxOrange {
+  background: var(--orange);
+  animation: none;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.logo {
+  position: absolute;
+  left: 1.7cqw;
+  bottom: 2.4cqw;
+  z-index: 1;
+  transition: opacity 0.4s;
+
+  img {
+    display: block;
+    width: clamp(190px, 23cqw, 400px);
+    height: auto;
+  }
+}
+
+// while playing the logo steps back
+.playing .logo {
+  opacity: 0.22;
+}
+
+// ---------------- mini game ----------------
+.brand {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pac {
+  --mouth: 28%;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: clamp(54px, 4.8cqw, 84px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e3e56a;
+  box-shadow: 0 0 22px rgba(227, 229, 106, 0.35);
+  transform-origin: center;
+  pointer-events: none;
+  transition: transform 0.7s var(--ease); // only matters while it glides back to the logo
+  animation: chomp 0.32s steps(1) infinite alternate;
+
+  // the eye
+  &::after {
+    content: '';
+    position: absolute;
+    top: 22%;
+    left: 56%;
+    width: 4%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #1e1e1e;
+  }
+}
+
+.pacRun {
+  transition: none;
+}
+
+// open / closed mouth (a wedge cut out of the circle)
+@keyframes chomp {
+  0% {
+    clip-path: polygon(50% 50%, 100% 20%, 100% 0, 0 0, 0 100%, 100% 100%, 100% 80%);
+  }
+  100% {
+    clip-path: polygon(50% 50%, 100% 44%, 100% 0, 0 0, 0 100%, 100% 100%, 100% 56%);
+  }
+}
+
+// little trail of crumbs behind the resting pacman
+.dots {
+  position: absolute;
+  z-index: 2;
+  left: calc(1.7cqw + clamp(190px, 23cqw, 400px) + 62px);
+  bottom: calc(2.4cqw + clamp(190px, 23cqw, 400px) * 0.1);
+  width: 40px;
+  height: 5px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 45%, transparent 50%) 0 0 / 11px 5px repeat-x;
+  opacity: 0.8;
+}
+
+.hudL,
+.hudR,
+.hudC,
+.press {
+  position: absolute;
+  z-index: 4;
+  font-size: clamp(11px, 1.35cqw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  pointer-events: none;
+}
+
+.hudL {
+  top: 2.2cqw;
+  left: 1.7cqw;
+}
+
+.hudR {
+  top: 2.2cqw;
+  right: 1.7cqw;
+}
+
+.hudC {
+  top: 2.2cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #e3e56a;
+}
+
+.press {
+  right: 1.7cqw;
+  bottom: 1.8cqw;
+  color: #e3e56a;
+  animation: blink 1.4s steps(1) infinite;
+
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px {
+    animation: none;
+  }
+}
+
+// ---------------- bottom bar ----------------
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(18px, 2vw, 28px) 0;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  @include lessTab {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  > span {
+    margin-right: 4px;
+  }
+}
+
+.icon {
+  display: inline-flex;
+  color: #fff;
+  opacity: 0.9;
+  transition: opacity 0.2s, transform 0.25s var(--ease);
+
+  &:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.ico {
+  width: auto;
+  height: 20px;
+}
+
+.copy {
+  @include lessTab {
+    order: 3;
+  }
+}

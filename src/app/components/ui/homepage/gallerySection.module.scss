@@ -1,0 +1,196 @@
+@import '../../../styles/global/mixins';
+
+
+.gallery {
+  --gap: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px clamp(40px, 5vw, 72px);
+  background: var(--maincolor);
+}
+
+.title {
+  margin-bottom: clamp(24px, 3vw, 44px);
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4.6vw, 64px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--dark);
+
+  em {
+    display: block;
+    color: var(--orange);
+  }
+}
+
+.wrap {
+  position: relative;
+  width: 100%;
+}
+
+// ---------------- tabs ----------------
+.tabs {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  display: flex;
+  gap: 4px;
+  margin-bottom: -1px; // the active plate merges with the box below
+}
+
+.tab {
+  flex: none;
+  padding: 6px 14px;
+  background: #e6e8f5;
+  border: 1px solid #8c90a8;
+  border-bottom: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dark);
+  transition: background 0.2s;
+
+  span {
+    position: relative;
+    z-index: 2;
+  }
+
+  &:hover {
+    background: #d6d9ee;
+  }
+}
+
+.tabOn,
+.tabOn:hover {
+  background: #e6e8f5; // the sliding plate paints the active state
+}
+
+.plate {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 0;
+  height: calc(100% + 1px);
+  background: #fff;
+  border: 1px solid #8c90a8;
+  border-bottom: 0;
+  transition: transform 0.4s var(--ease), width 0.4s var(--ease);
+  pointer-events: none;
+}
+
+// ---------------- inner scroller ----------------
+.box {
+  position: relative;
+  height: clamp(360px, 52vw, 640px);
+  padding: var(--gap) var(--gap) 0;
+  background: #fff;
+  border: 1px solid #8c90a8;
+  overflow-y: scroll; // scrolls by itself, by wheel and by drag - scrollbar hidden
+  scrollbar-width: none;
+  user-select: none;
+  -webkit-user-select: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.track {
+  // keyed on the tab, so it remounts and the cards slide in again
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-bottom: var(--gap); // keeps both copies the same height so the loop is seamless
+
+  @include tab {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 509 / 635;
+  animation: cardIn 0.7s var(--ease) backwards; // 'backwards' so it never blocks the hover transform
+  animation-delay: calc(0.1s + var(--n) * 0.08s);
+  perspective: 800px;
+
+  &:hover {
+    z-index: 2;
+  }
+}
+
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+
+  width: 100%;
+  height: 100%;
+  border: 1px solid #8c90a8;
+  overflow: hidden;
+  background: #fff;
+  cursor: url('/images/cursor-arrow.webp') 0 0, auto; // plain pointer over cards, no grab icon
+  cursor: image-set(url('/images/cursor-arrow.webp') 2x) 0 0, auto;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  will-change: transform;
+
+  &:hover {
+    transform: translateY(-6px) scale(1.05) rotateX(var(--rx)) rotateY(var(--ry));
+    box-shadow: 0 18px 32px rgba(30, 30, 60, 0.28);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+// ---------------- CTA bar ----------------
+.cta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding: clamp(14px, 1.6vw, 22px) clamp(16px, 2vw, 28px);
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff5a3c, #ffb199);
+
+  p {
+    font-family: var(--font-heading);
+    font-size: clamp(20px, 2.4vw, 32px);
+    color: #fff;
+  }
+
+  @include lessTab {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.ctaBtns {
+  display: flex;
+  gap: 12px;
+}

@@ -1,0 +1,18 @@
+@import '../../../styles/global/mixins';
+
+.banner {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--maincolor) url('/images/homepage_imgs/banner-bg.webp') center / cover no-repeat;
+  // lets the animation size/position floating pieces in banner units (cqw / cqh)
+  container-type: size;
+  // scales down into place once the page loader lets go (html[data-loading] is removed)
+  transition: transform 1.7s var(--ease);
+}
+
+:global(html[data-loading]) .banner {
+  transform: scale(1.22);
+}

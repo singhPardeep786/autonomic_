@@ -1,0 +1,87 @@
+@import './global/fonts';
+@import './global/mixins';
+@import './components/header';
+@import './components/footer';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+// custom pixel cursors: arrow everywhere, pointing hand on anything clickable
+html {
+    cursor: url('/images/cursor-arrow.webp') 0 0, auto;
+    cursor: image-set(url('/images/cursor-arrow.webp') 2x) 0 0, auto;
+}
+
+a,
+button,
+summary,
+label,
+select,
+[role='button'],
+[tabindex]:not([tabindex='-1']) {
+    cursor: url('/images/cursor-hand.svg') 9 0, pointer;
+}
+
+// pixel I-beam, only while the mouse is really over text (toggled by CursorManager)
+html[data-over-text] {
+    cursor: url('/images/cursor-text.svg') 6 12, text;
+}
+
+body {
+    scroll-behavior: smooth;
+    background-color: var(--maincolor);
+    font-family: var(--font-body);
+    color: var(--black);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+:root{
+    --maincolor: #F5EDE0;
+    --card: #FBFAF7;
+    --orange: #EF6A4B;
+    --dark: #1E1E1E;
+    --black: #141414;
+    --banner-text: #5A5146;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+    --hdr-shadow: 4px 4px 0 var(--dark);
+
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+
+.site_wrapper {
+    max-width: 1980px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.site_wrapper {
+  max-width: 1980px;
+  margin: 0 auto;
+  position: relative;
+}

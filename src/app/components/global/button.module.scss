@@ -1,0 +1,64 @@
+
+.btn {
+  --shadow: 4px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--dark);
+  box-shadow: var(--shadow) var(--shadow) 0 var(--dark);
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+
+  // press-in: the button moves onto its shadow
+  &:hover,
+  &:focus-visible {
+    transform: translate(2px, 2px);
+    box-shadow: calc(var(--shadow) - 2px) calc(var(--shadow) - 2px) 0 var(--dark);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--dark);
+    outline-offset: 3px;
+  }
+}
+
+.light {
+  background: var(--card);
+  color: var(--dark);
+}
+
+.primary {
+  background: var(--orange);
+  color: #fff;
+}
+
+.sm {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 12px;
+}
+
+.md {
+  height: 46px;
+  padding: 0 24px;
+  font-size: 12px;
+}
+
+.lg {
+  --shadow: 5px;
+
+  padding: 18px 52px;
+  font-size: clamp(13px, 1.3vw, 18px);
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}

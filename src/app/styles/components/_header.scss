@@ -1,0 +1,379 @@
+
+.hdr {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: transform 0.55s var(--ease);
+
+  &.is-hidden {
+    transform: translateY(-130%);
+  }
+
+  // ---------- bar ----------
+  .hdr-bar {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 18px 24px;
+    pointer-events: none;
+  }
+
+  // mobile burger button (a box of its own)
+  .hdr-group {
+    display: flex;
+    background: var(--card);
+    border: 1px solid var(--dark);
+    box-shadow: var(--hdr-shadow);
+    pointer-events: auto;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+
+  // every top link is a box of its own (like the right hand buttons), boxes share their edges
+  .hdr-nav {
+    display: flex;
+    pointer-events: auto;
+  }
+
+  .hdr-list {
+    display: flex;
+    margin-left: -1px;
+  }
+
+  .hdr-item {
+    position: relative;
+    display: flex;
+
+    + .hdr-item {
+      margin-left: -1px;
+    }
+
+    // an open dropdown stays above the shadows of the links next to it
+    &.is-shown {
+      z-index: 2;
+    }
+  }
+
+  .hdr-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 20px;
+    background: var(--card);
+    border: 1px solid var(--dark);
+    box-shadow: var(--hdr-shadow);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--dark);
+    white-space: nowrap;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease),
+      background-size 0.35s var(--ease);
+  }
+
+  // press-in, same as the buttons (not while its dropdown is open, so the two stay joined)
+  .hdr-cell:hover,
+  .hdr-cell:focus-visible,
+  .hdr-toggle:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--dark);
+  }
+
+  // open trigger: no shadow of its own, it joins the dropdown below it
+  .hdr-item.is-shown > .hdr-cell {
+    transform: none;
+    box-shadow: none;
+  }
+
+  // nav links: colour fills from bottom to top, like the dropdown links
+  .hdr-link {
+    gap: 10px;
+    background: linear-gradient(#ece4d5, #ece4d5) no-repeat 0 100% / 100% 0 var(--card);
+  }
+
+  .hdr-link:hover,
+  .hdr-link:focus-visible,
+  .hdr-item.is-shown > .hdr-link {
+    background-size: 100% 100%;
+  }
+
+  .hdr-logo {
+    gap: 8px;
+    padding: 0 16px 0 14px;
+
+    img {
+      width: 24px;
+      height: auto;
+    }
+
+    span {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+  }
+
+  // two shared-edge buttons (common Button component, each presses in on its own)
+  .hdr-actions {
+    display: flex;
+    pointer-events: auto;
+
+    > * + * {
+      margin-left: -1px;
+    }
+  }
+
+  // ---------- desktop dropdown ----------
+  // sits flush under the header (shares its bottom border) and grows in height when opened
+  .hdr-drop {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: max-content;
+    min-width: 100%;
+    display: grid;
+    grid-template-rows: 0fr;
+    background: var(--card);
+    border: 1px solid var(--dark);
+    border-top: 0;
+    box-shadow: var(--hdr-shadow);
+    visibility: hidden;
+    transition: grid-template-rows 0.45s var(--ease), visibility 0s linear 0.45s;
+  }
+
+  .hdr-drop-in {
+    min-height: 0;
+    overflow: hidden;
+
+    ul {
+      padding: 6px;
+    }
+
+    a {
+      display: block;
+      padding: 10px 14px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      // hover colour fills the link from bottom to top
+      background: linear-gradient(#ece4d5, #ece4d5) no-repeat 0 100% / 100% 0;
+      transition: background-size 0.35s var(--ease);
+
+      &:hover,
+      &:focus-visible {
+        background-size: 100% 100%;
+      }
+    }
+  }
+
+  .hdr-item.is-shown .hdr-drop {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .hdr-item.is-shown .hdr-chevron {
+    transform: rotate(180deg);
+  }
+
+  // ---------- mobile toggle ----------
+  .hdr-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+  }
+
+  .hdr-burger {
+    position: relative;
+    width: 20px;
+    height: 14px;
+
+    i {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--dark);
+      transition: transform 0.35s var(--ease), opacity 0.2s ease, top 0.35s var(--ease);
+
+      &:nth-child(1) { top: 0; }
+      &:nth-child(2) { top: 6px; }
+      &:nth-child(3) { top: 12px; }
+    }
+  }
+
+  &.is-open .hdr-burger i {
+    &:nth-child(1) { top: 6px; transform: rotate(45deg); }
+    &:nth-child(2) { opacity: 0; }
+    &:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+  }
+
+  // ---------- overlay + panel (mobile / tablet) ----------
+  .hdr-overlay,
+  .hdr-panel {
+    display: none;
+  }
+
+  @include tab {
+    .hdr-bar {
+      padding: 14px 16px;
+    }
+
+    .hdr-list,
+    .hdr-actions {
+      display: none;
+    }
+
+    .hdr-toggle {
+      display: flex;
+    }
+
+    .hdr-overlay {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: rgba(20, 20, 20, 0.28);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+    }
+
+    .hdr-panel {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 2;
+      width: 50%;
+      min-width: min(320px, 100%);
+      height: 100dvh;
+      padding: 92px 24px 28px;
+      overflow-y: auto;
+      background: var(--maincolor);
+      border-left: 1px solid var(--dark);
+      box-shadow: -6px 0 0 var(--dark);
+      transform: translateX(calc(100% + 12px));
+      visibility: hidden;
+      // closing: panel leaves first, then overlay fades
+      transition: transform 0.45s var(--ease), visibility 0s linear 0.45s;
+      pointer-events: auto;
+    }
+
+    &.is-open {
+      .hdr-overlay {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition-delay: 0s;
+      }
+
+      // opening: overlay shows first, panel follows 0.1s later
+      .hdr-panel {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.6s var(--ease) 0.1s, visibility 0s;
+      }
+    }
+  }
+
+  .hdr-panel-list {
+    border-top: 1px solid var(--dark);
+  }
+
+  .hdr-panel-item {
+    border-bottom: 1px solid var(--dark);
+  }
+
+  .hdr-panel-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 16px 0;
+    background: none;
+    border: 0;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--dark);
+  }
+
+  .hdr-chevron {
+    transition: transform 0.35s var(--ease);
+  }
+
+  .hdr-panel-item.is-open .hdr-chevron {
+    transform: rotate(180deg);
+  }
+
+  // sub menu stays inside the panel (accordion)
+  .hdr-panel-sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s var(--ease);
+
+    > ul {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    a {
+      display: block;
+      padding: 10px 0 10px 14px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      opacity: 0.8;
+    }
+  }
+
+  .hdr-panel-item.is-open .hdr-panel-sub {
+    grid-template-rows: 1fr;
+
+    > ul {
+      padding-bottom: 10px;
+    }
+  }
+
+  .hdr-panel-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 28px;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hdr * {
+    transition-duration: 0.01ms !important;
+  }
+}
